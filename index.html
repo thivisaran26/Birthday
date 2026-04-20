@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharshuuu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{color:white;overflow:hidden;}
+
+/* 🎥 VIDEO */
+video{
+position:fixed;width:100%;height:100%;
+object-fit:cover;z-index:-2;filter:brightness(0.4);
+}
+
+/* overlay */
+.overlay{
+position:fixed;width:100%;height:100%;
+background:radial-gradient(circle, rgba(255,0,128,0.2), black);
+z-index:-1;
+}
+
+/* container */
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+padding:20px;
+}
+
+/* card */
+.card{
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 30px rgba(255,0,128,0.4);
+max-height:90vh;
+overflow-y:auto;
+}
+
+/* title */
+h1{
+font-size:2.5rem;
+background:linear-gradient(90deg,#ff4da6,#ff99cc);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+/* countdown */
+.countdown{
+display:flex;gap:15px;margin:20px 0;flex-wrap:wrap;justify-content:center;
+}
+.box{
+background:rgba(255,255,255,0.05);
+padding:15px;border-radius:12px;
+box-shadow:0 0 15px rgba(255,0,128,0.5);
+}
+.box span{font-size:1.5rem;color:#ff99cc;}
+
+/* slideshow */
+.slideshow img{
+width:240px;height:240px;border-radius:20px;
+object-fit:cover;box-shadow:0 0 20px #ff4da6;
+}
+
+/* buttons */
+.btn{
+margin:10px;padding:10px 20px;
+border:none;border-radius:25px;
+background:#ff4da6;color:white;
+cursor:pointer;
+box-shadow:0 0 10px #ff4da6;
+}
+
+/* 💌 secret cards */
+.secret-container{margin-top:20px;}
+.secret-card{
+background:rgba(255,255,255,0.05);
+margin:10px auto;
+padding:15px;
+border-radius:15px;
+width:260px;
+cursor:pointer;
+box-shadow:0 0 15px rgba(255,0,128,0.5);
+transition:0.3s;
+}
+.secret-card:hover{transform:scale(1.05);}
+.secret-card p{
+opacity:0;margin-top:10px;
+color:#ffd6e7;transition:0.5s;
+}
+.secret-card.active p{opacity:1;}
+
+/* popup */
+.popup{
+position:fixed;width:100%;height:100%;
+background:rgba(0,0,0,0.9);
+display:none;justify-content:center;align-items:center;
+}
+.popup-content{
+background:black;padding:30px;border-radius:20px;
+box-shadow:0 0 40px #ff4da6;
+}
+
+/* hearts */
+.heart{
+position:absolute;color:#ff4da6;
+animation:float 6s linear infinite;opacity:0.7;
+}
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* lock */
+.lock{
+position:fixed;width:100%;height:100%;
+background:black;display:flex;
+flex-direction:column;
+justify-content:center;align-items:center;
+z-index:10;
+}
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+50%{transform:translateX(5px);}
+75%{transform:translateX(-5px);}
+100%{transform:translateX(0);}
+}
+.shake{animation:shake 0.3s;}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOCK -->
+<div class="lock" id="lock">
+<h2>Enter Secret Code 💖</h2>
+<input type="password" id="pass">
+<button class="btn" onclick="unlock()">Unlock</button>
+
+<p id="error" style="color:#ff4da6;"></p>
+
+<button class="btn" onclick="showHint()">💡 Hint</button>
+<p id="hint" style="display:none;color:#ff99cc;">
+Guess it's our friendship anniversary number 💕
+</p>
+</div>
+
+<!-- 🎥 VIDEO -->
+<video autoplay muted loop>
+<source src="song.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+<div class="card">
+
+<h1>💖 Dharshuuu 💖</h1>
+
+<!-- countdown -->
+<div class="countdown">
+<div class="box"><span id="d">0</span>Days</div>
+<div class="box"><span id="h">0</span>Hours</div>
+<div class="box"><span id="m">0</span>Minutes</div>
+<div class="box"><span id="s">0</span>Seconds</div>
+</div>
+
+<!-- slideshow -->
+<div class="slideshow">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<!-- music -->
+<audio autoplay loop>
+<source src="song.mp4">
+</audio>
+
+<!-- 💌 multiple secrets -->
+<div class="secret-container">
+
+<div class="secret-card" onclick="reveal(this)">
+Tap me 💖
+<p>You are my comfort person… my safe place 💕</p>
+</div>
+
+<div class="secret-card" onclick="reveal(this)">
+Tap me ✨
+<p>Life feels so much better with you in it Dharshuuu 💖</p>
+</div>
+
+<div class="secret-card" onclick="reveal(this)">
+Tap me 🌸
+<p>Your smile is my favorite thing ever 💫</p>
+</div>
+
+<div class="secret-card" onclick="reveal(this)">
+Tap me 🎀
+<p>I’ll always be there for you no matter what 💕
+You came into my life like a quiet blessing…
+and stayed like my forever happiness 💖
+I don’t know what I did to deserve you,
+but I’m grateful every single day ✨</p>
+</div>
+<div class="secret-card" onclick="reveal(this)">
+Tap me 💕
+<p>Advanced Happieeeeee Birthdayyy dii Dharshuuu 💫</p>
+</div>
+
+
+</div>
+
+</div>
+</div>
+
+<!-- 🎂 popup -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2>🎂 Happy Birthday Dharshuuu 💖</h2>
+<button class="btn" onclick="popup.style.display='none'">Close</button>
+</div>
+</div>
+
+<script>
+// lock
+let attempts=0,locked=false;
+const correctPassword="1113";
+
+function unlock(){
+if(locked)return;
+let input=pass.value;
+let error=document.getElementById("error");
+
+if(input===correctPassword){
+lock.style.display="none";
+}else{
+attempts++;
+error.innerText="Wrong code 💔 ("+attempts+"/3)";
+lock.classList.add("shake");
+setTimeout(()=>lock.classList.remove("shake"),300);
+
+if(attempts>=3){
+locked=true;
+error.innerText="Try again in 10 sec 😢";
+setTimeout(()=>{attempts=0;locked=false;error.innerText="";},10000);
+}
+}
+}
+
+function showHint(){hint.style.display="block";}
+
+// countdown
+const bday=new Date("May 23, 2026 00:00:00").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let diff=bday-now;
+
+d.innerText=Math.floor(diff/(1000*60*60*24));
+h.innerText=Math.floor((diff/(1000*60*60))%24);
+m.innerText=Math.floor((diff/(1000*60))%60);
+s.innerText=Math.floor((diff/1000)%60);
+
+if(diff<=0){
+popup.style.display="flex";
+confetti();
+}
+},1000);
+
+// slideshow
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"];
+let i=0;
+setInterval(()=>{
+i=(i+1)%photos.length;
+slide.src=photos[i];
+},2000);
+
+// reveal messages
+function reveal(card){
+card.classList.toggle("active");
+}
+
+// hearts
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},700);
+
+// confetti
+function confetti(){
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.style.position="absolute";
+c.style.width="6px";
+c.style.height="6px";
+c.style.background="pink";
+c.style.left=Math.random()*100+"vw";
+c.style.top=Math.random()*100+"vh";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+</script>
+
+</body>
+</html>
